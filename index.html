@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILDP - Sistem Informasi Layanan Data Pemerintah</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">S</div>
+                <div class="brand-info">
+                    <h2>SILDP</h2>
+                    <p>Sistem Informasi Layanan Data Pemerintah</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">Dashboard</a>
+                <a href="#" class="nav-item" data-page="permohonan">Permohonan Data</a>
+                <a href="#" class="nav-item" data-page="tracking">Tracking</a>
+                <a href="#" class="nav-item" data-page="verifikasi">Verifikasi</a>
+                <a href="#" class="nav-item" data-page="pemenuhan">Pemenuhan Dataset</a>
+                <a href="#" class="nav-item" data-page="publikasi">Publikasi</a>
+                <a href="#" class="nav-item" data-page="laporan">Laporan</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Prototype<br>Sistem Informasi Layanan Data Pemerintah</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header Top -->
+            <header class="top-header">
+                <span class="category-tag">SISTEM INFORMASI</span>
+                <div class="group-tag"><span class="dot"></span> Kelompok 13</div>
+            </header>
+
+            <!-- 1. DASHBOARD -->
+            <section id="page-dashboard" class="page-view active">
+                <h1 class="page-title">Dashboard</h1>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Permohonan</h3>
+                        <p class="stat-number" id="dash-stat-total">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Menunggu Verifikasi</h3>
+                        <p class="stat-number" id="dash-stat-verifikasi">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Dalam Pemenuhan</h3>
+                        <p class="stat-number" id="dash-stat-pemenuhan">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Dipublikasikan</h3>
+                        <p class="stat-number" id="dash-stat-publikasi">0</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2 class="card-title">Alur Layanan</h2>
+                    <div class="workflow-steps">
+                        <span class="step-link" onclick="switchPage('permohonan')">Permohonan</span>
+                        <span class="arrow">&rarr;</span>
+                        <span class="step-link" onclick="switchPage('verifikasi')">Verifikasi</span>
+                        <span class="arrow">&rarr;</span>
+                        <span class="step-link" onclick="switchPage('pemenuhan')">Pemenuhan</span>
+                        <span class="arrow">&rarr;</span>
+                        <span class="step-link" onclick="switchPage('publikasi')">Publikasi</span>
+                        <span class="arrow">&rarr;</span>
+                        <span class="step-link" onclick="switchPage('tracking')">Tracking / Download</span>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2 class="card-title">Permohonan Terbaru</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Kode Tiket</th>
+                                <th>Pemohon</th>
+                                <th>Dataset</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dash-table-body">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 2. PERMOHONAN DATA -->
+            <section id="page-permohonan" class="page-view">
+                <h1 class="page-title">Permohonan Data</h1>
+
+                <div class="content-card">
+                    <h2 class="card-title">Formulir Permohonan Data</h2>
+                    <form id="form-permohonan">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="namaPemohon">Nama Pemohon</label>
+                                <input type="text" id="namaPemohon" placeholder="Contoh: Budi" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="datasetDiminta">Dataset yang diminta</label>
+                                <input type="text" id="datasetDiminta" placeholder="Contoh: Data Pendidikan" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tujuanPermohonan">Tujuan Permohonan</label>
+                            <textarea id="tujuanPermohonan" rows="4" placeholder="Jelaskan tujuan penggunaan data" required></textarea>
+                        </div>
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-primary">Kirim Permohonan</button>
+                            <button type="reset" class="btn btn-secondary">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 3. TRACKING -->
+            <section id="page-tracking" class="page-view">
+                <h1 class="page-title">Tracking</h1>
+
+                <div class="content-card">
+                    <h2 class="card-title">Cari Status Permohonan</h2>
+                    <div class="search-box">
+                        <input type="text" id="tracking-input" placeholder="Masukkan Kode Tiket (misal: REQ-2026-001)">
+                        <button type="button" class="btn btn-primary" id="btn-search-tracking">Cari Status</button>
+                    </div>
+
+                    <div id="tracking-result" class="tracking-result-area">
+                        <!-- Dynamic Tracking Content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. VERIFIKASI -->
+            <section id="page-verifikasi" class="page-view">
+                <h1 class="page-title">Verifikasi</h1>
+
+                <div class="content-card">
+                    <h2 class="card-title">Verifikasi Permohonan</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Kode</th>
+                                <th>Pemohon</th>
+                                <th>Dataset</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verifikasi-table-body">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 5. PEMENUHAN DATASET -->
+            <section id="page-pemenuhan" class="page-view">
+                <h1 class="page-title">Pemenuhan Dataset</h1>
+
+                <div class="content-card">
+                    <h2 class="card-title">Pemenuhan Dataset oleh Operator</h2>
+                    <div id="pemenuhan-container">
+                        <!-- Dynamic Form Selection -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. PUBLIKASI -->
+            <section id="page-publikasi" class="page-view">
+                <h1 class="page-title">Publikasi</h1>
+
+                <div class="content-card">
+                    <h2 class="card-title">Verifikasi & Publikasi Dataset</h2>
+                    <div id="publikasi-container">
+                        <!-- Dynamic Content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. LAPORAN -->
+            <section id="page-laporan" class="page-view">
+                <h1 class="page-title">Laporan</h1>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Permohonan</h3>
+                        <p class="stat-number" id="lap-stat-total">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Menunggu Verifikasi</h3>
+                        <p class="stat-number" id="lap-stat-verifikasi">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Dalam Pemenuhan</h3>
+                        <p class="stat-number" id="lap-stat-pemenuhan">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Dipublikasikan</h3>
+                        <p class="stat-number" id="lap-stat-publikasi">0</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2 class="card-title">Ringkasan Layanan</h2>
+                    <p class="card-description" style="margin-bottom: 20px;">Laporan ini menggunakan data real-time dari sistem.</p>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Kode</th>
+                                <th>Pemohon</th>
+                                <th>Dataset</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="laporan-table-body">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
